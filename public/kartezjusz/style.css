@@ -189,3 +189,20 @@ footer p { margin: 0; }
     max-width: 10rem;
   }
 }
+
+/* Back-link to the calculator list. Same shape on every page, colour per theme. */
+.powrot {
+  display: inline-block;
+  margin: 0 0 1rem;
+  font-size: .95rem;
+  text-decoration: none;
+}
+
+.powrot:hover,
+.powrot:focus-visible {
+  text-decoration: underline;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.powrot { color: var(--braz); }
