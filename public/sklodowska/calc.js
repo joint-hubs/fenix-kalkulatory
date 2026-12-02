@@ -19,11 +19,11 @@ const numberFormatter = new Intl.NumberFormat("pl-PL", {
 });
 
 const TIME_NAMES = {
-  s: ["sekunda", "sekundy", "sekund"],
-  min: ["minuta", "minuty", "minut"],
-  h: ["godzina", "godziny", "godzin"],
-  d: ["dzień", "dnia", "dni"],
-  y: ["rok", "lata", "lat"],
+  s: ["sekunda", "sekundy", "sekund", "sekundy"],
+  min: ["minuta", "minuty", "minut", "minuty"],
+  h: ["godzina", "godziny", "godzin", "godziny"],
+  d: ["dzień", "dni", "dni", "dnia"],
+  y: ["rok", "lata", "lat", "roku"],
 };
 
 function invalid(field, message) {
@@ -140,15 +140,25 @@ export function formatNumber(value) {
   return numberFormatter.format(Object.is(value, -0) ? 0 : value).replace(/[  ]/g, " ");
 }
 
+export function formatWithUnit(value, names) {
+  const rounded = Number(value.toFixed(3));
+  // Keep a tiny nonzero duration visible instead of displaying zero.
+  const displayed = rounded === 0 && value !== 0 ? value : rounded;
+  const absolute = Math.abs(displayed);
+  let form = 3;
+  if (Number.isInteger(absolute)) {
+    const integer = Math.round(absolute);
+    if (integer === 1) form = 0;
+    else if (integer % 10 >= 2 && integer % 10 <= 4 && (integer % 100 < 12 || integer % 100 > 14)) form = 1;
+    else form = 2;
+  }
+  return `${formatNumber(displayed)} ${names[form]}`;
+}
+
 export function formatTime(value, unit) {
   const names = TIME_NAMES[unit];
   if (!names) throw invalid("unit", "Nieznana jednostka czasu.");
-  const absolute = Math.abs(value);
-  const rounded = Math.round(absolute);
-  let form = 2;
-  if (Number.isInteger(absolute) && rounded === 1) form = 0;
-  else if (!Number.isInteger(absolute) || (rounded % 10 >= 2 && rounded % 10 <= 4 && (rounded % 100 < 12 || rounded % 100 > 14))) form = 1;
-  return `${formatNumber(value)} ${names[form]}`;
+  return formatWithUnit(value, names);
 }
 
 const CHART = Object.freeze({

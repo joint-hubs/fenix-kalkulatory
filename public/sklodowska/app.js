@@ -5,6 +5,7 @@ import {
   decayChart,
   formatNumber,
   formatTime,
+  formatWithUnit,
 } from "./calc.js";
 
 const ERROR_FIELDS = {
@@ -31,13 +32,10 @@ function svgNumber(value) {
   return String(Number(value.toFixed(3)));
 }
 
+const HALF_LIFE_NAMES = ["okres", "okresy", "okresów", "okresu"];
+
 function formatHalfLives(value) {
-  const rounded = Math.round(value);
-  let word = "okresów";
-  if (Number.isInteger(value) && rounded === 1) word = "okres";
-  else if (!Number.isInteger(value)) word = "okresu";
-  else if (rounded % 10 >= 2 && rounded % 10 <= 4 && (rounded % 100 < 12 || rounded % 100 > 14)) word = "okresy";
-  return `${formatNumber(value)} ${word}`;
+  return formatWithUnit(value, HALF_LIFE_NAMES);
 }
 
 function renderChart(halfLives) {

@@ -6,6 +6,7 @@ import {
   calculateWaiting,
   decayChart,
   formatNumber,
+  formatTime,
   parsePolishNumber,
 } from "../public/sklodowska/calc.js";
 
@@ -101,6 +102,30 @@ describe("Skłodowska: obliczenia rozpadu", () => {
     assert.equal(formatNumber(3.2), "3,2");
     assert.doesNotMatch(formatNumber(0.000000123456), /[eE]/);
   });
+});
+
+describe("Skłodowska: odmiana jednostek czasu", () => {
+  const cases = [
+    [3.2, "y", "3,2 roku"],
+    [2, "y", "2 lata"],
+    [5, "y", "5 lat"],
+    [1, "y", "1 rok"],
+    [22, "y", "22 lata"],
+    [12, "y", "12 lat"],
+    [2, "d", "2 dni"],
+    [5, "d", "5 dni"],
+    [1.5, "d", "1,5 dnia"],
+    [0.5, "h", "0,5 godziny"],
+    [2.5, "min", "2,5 minuty"],
+    [1.5, "s", "1,5 sekundy"],
+    [2.0004, "d", "2 dni"],
+  ];
+
+  for (const [value, unit, expected] of cases) {
+    it(`odmienia ${value} ${unit} jako ${expected}`, () => {
+      assert.equal(formatTime(value, unit), expected);
+    });
+  }
 });
 
 describe("Skłodowska: błędne dane", () => {
