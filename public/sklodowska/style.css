@@ -1,0 +1,322 @@
+:root {
+  --papier: #f5efe0;
+  --atrament: #26251f;
+  --przygaszony: #6b6656;
+  --akcent: #8a2f1d;
+  --linia: #d8cfb8;
+  --pole: #fffdf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--atrament);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.powrot {
+  display: inline-block;
+  color: var(--akcent);
+  margin: 0 0 1.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 0.25rem;
+}
+
+.podtytul {
+  color: var(--przygaszony);
+  font-style: italic;
+  margin: 0 0 1rem;
+}
+
+.wstep {
+  margin: 0 0 1.5rem;
+}
+
+form {
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  background: rgb(255 253 246 / 45%);
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tryby {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.tryby legend {
+  font-size: 0.9rem;
+  color: var(--przygaszony);
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+.tryby-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tryb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--linia);
+  border-radius: 6px;
+  background: var(--pole);
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.tryb:has(input:checked) {
+  border-color: var(--akcent);
+  box-shadow: inset 0 0 0 1px var(--akcent);
+}
+
+.tryb input {
+  width: auto;
+  margin: 0;
+}
+
+.wiersz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.45fr);
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pole {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--przygaszony);
+}
+
+.tryb {
+  color: var(--atrament);
+  font-size: 1rem;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--pole);
+  border: 1px solid var(--linia);
+  border-radius: 4px;
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+  min-width: 0;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--akcent);
+}
+
+button {
+  font: inherit;
+  background: var(--akcent);
+  color: var(--papier);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.65rem 1.2rem;
+  cursor: pointer;
+  justify-self: start;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 3px;
+}
+
+.blad-pola {
+  color: var(--akcent);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+#wynik {
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+#wynik:empty {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#wynik .sentencja {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+}
+
+#wynik dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+#wynik dt {
+  color: var(--przygaszony);
+}
+
+#wynik dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.krzywa {
+  fill: none;
+  stroke: var(--akcent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.punkt {
+  fill: var(--akcent);
+  stroke: var(--papier);
+  stroke-width: 2;
+}
+
+.linia-odniesienia,
+.os {
+  stroke: var(--linia);
+  stroke-width: 1;
+}
+
+.napis-os {
+  fill: var(--przygaszony);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda {
+  color: var(--przygaszony);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+.tabela {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.tabela summary {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--linia);
+  padding: 0.3rem 0.5rem;
+  text-align: right;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+.zalozenia {
+  color: var(--przygaszony);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--linia);
+  padding-top: 0.75rem;
+}
+
+footer {
+  color: var(--przygaszony);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding: 0.75rem 0.75rem 2rem;
+  }
+
+  form,
+  #wynik {
+    padding: 0.75rem;
+  }
+
+  .wiersz,
+  #wynik dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tryby-lista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .tryb {
+    padding: 0.55rem;
+  }
+
+  #wynik dd {
+    margin-bottom: 0.5rem;
+  }
+}

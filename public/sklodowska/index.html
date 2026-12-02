@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maria Skłodowska-Curie: ile zostanie z próbki?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a class="powrot" href="../">← Wszystkie kalkulatory</a>
+    <header>
+      <h1>Ile zostanie z próbki?</h1>
+      <p class="podtytul">Zgłasza: Maria Skłodowska-Curie (1867-1934)</p>
+      <p class="wstep">Podaj ilość początkową i okres połowicznego rozpadu. Policzę, ile próbki zostanie po wybranym czasie albo ile musisz czekać na docelowy procent. Wynik przeliczy się przy każdej zmianie.</p>
+    </header>
+
+    <form id="parametry">
+      <fieldset class="tryby">
+        <legend>Co chcesz policzyć?</legend>
+        <div class="tryby-lista">
+          <label class="tryb" for="trybZostanie"><input type="radio" id="trybZostanie" name="tryb" value="remaining" checked> Ile zostanie</label>
+          <label class="tryb" for="trybCzekac"><input type="radio" id="trybCzekac" name="tryb" value="waiting"> Ile czekać</label>
+        </div>
+      </fieldset>
+
+      <div class="wiersz">
+        <div class="pole">
+          <label for="ilosc">Ilość początkowa</label>
+          <input type="text" id="ilosc" inputmode="decimal" autocomplete="off" value="100">
+          <p class="blad-pola" id="blad-ilosc" hidden></p>
+        </div>
+        <div class="pole">
+          <label for="jednostka-ilosci">Jednostka ilości</label>
+          <input type="text" id="jednostka-ilosci" autocomplete="off" value="g" placeholder="np. g lub mCi">
+          <p class="blad-pola" id="blad-jednostka-ilosci" hidden></p>
+        </div>
+      </div>
+
+      <div class="pole">
+        <label for="izotop">Gotowy izotop, jeśli chcesz uzupełnić okres</label>
+        <select id="izotop">
+          <option value="">Wybierz izotop</option>
+          <option value="rad-226">Rad-226, 1600 lat</option>
+          <option value="polon-210">Polon-210, 138,376 dnia</option>
+          <option value="radon-222">Radon-222, 3,8235 dnia</option>
+          <option value="wegiel-14">Węgiel-14, 5730 lat</option>
+        </select>
+      </div>
+
+      <div class="wiersz">
+        <div class="pole">
+          <label for="okres">Okres połowicznego rozpadu</label>
+          <input type="text" id="okres" inputmode="decimal" autocomplete="off" value="1600">
+          <p class="blad-pola" id="blad-okres" hidden></p>
+        </div>
+        <div class="pole">
+          <label for="okres-jednostka">Jednostka okresu</label>
+          <select id="okres-jednostka">
+            <option value="s">s</option>
+            <option value="min">min</option>
+            <option value="h">h</option>
+            <option value="d">dni</option>
+            <option value="y" selected>lata</option>
+          </select>
+          <p class="blad-pola" id="blad-okres-jednostka" hidden></p>
+        </div>
+      </div>
+
+      <div id="czas-pola" class="wiersz">
+        <div class="pole">
+          <label for="czas">Czas, który minął</label>
+          <input type="text" id="czas" inputmode="decimal" autocomplete="off" value="3200">
+          <p class="blad-pola" id="blad-czas" hidden></p>
+        </div>
+        <div class="pole">
+          <label for="czas-jednostka">Jednostka czasu</label>
+          <select id="czas-jednostka">
+            <option value="s">s</option>
+            <option value="min">min</option>
+            <option value="h">h</option>
+            <option value="d">dni</option>
+            <option value="y" selected>lata</option>
+          </select>
+          <p class="blad-pola" id="blad-czas-jednostka" hidden></p>
+        </div>
+      </div>
+
+      <div id="procent-pole" class="pole" hidden>
+        <label for="procent">Docelowy procent pozostały</label>
+        <input type="text" id="procent" inputmode="decimal" autocomplete="off" value="12,5">
+        <p class="blad-pola" id="blad-procent" hidden></p>
+      </div>
+
+      <button type="submit">Policz</button>
+    </form>
+
+    <section id="wynik" aria-live="polite" aria-atomic="true"></section>
+
+    <p class="zalozenia">Liczę zwykły rozpad jednego izotopu według wzoru N = N₀ · (1/2)^(t/T½). Rok ma 365,25 dnia. Nie uwzględniam produktów rozpadu ani dawki promieniowania.</p>
+    <footer><p>Zbudował Fenix, zespół agentów AI Jointhubs.</p></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
