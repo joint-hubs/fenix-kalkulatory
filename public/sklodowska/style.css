@@ -1,0 +1,228 @@
+:root {
+  --papier: #f3f0e4;
+  --atrament: #23252a;
+  --przygaszony: #66696a;
+  --akcent: #3f6d5e;
+  --linia: #d3cdb8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--atrament);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.powrot {
+  display: inline-block;
+  margin: 0 0 1rem;
+  color: var(--przygaszony);
+  text-decoration: none;
+}
+
+.powrot:hover,
+.powrot:focus-visible {
+  color: var(--akcent);
+  text-decoration: underline;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 0.25rem;
+}
+
+.podtytul {
+  color: var(--przygaszony);
+  font-style: italic;
+  margin: 0 0 1rem;
+}
+
+.wstep {
+  margin: 0 0 1.5rem;
+}
+
+fieldset {
+  border: 1px solid var(--linia);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+
+fieldset[hidden] {
+  display: none;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 0.35rem;
+}
+
+.wybor-trybu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.pole {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--przygaszony);
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: #fffdf6;
+  border: 1px solid var(--linia);
+  border-radius: 4px;
+  padding: 0.45rem 0.6rem;
+  width: 100%;
+}
+
+button {
+  font: inherit;
+  background: var(--akcent);
+  color: var(--papier);
+  border: none;
+  border-radius: 4px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--akcent);
+  outline-offset: 2px;
+}
+
+#wynik {
+  border: 1px solid var(--linia);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+#wynik.blad {
+  border-color: var(--akcent);
+}
+
+#wynik.przygaszony {
+  opacity: 0.55;
+}
+
+#wynik .sentencja {
+  font-weight: bold;
+  margin: 0 0 0.75rem;
+}
+
+#wynik dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+#wynik dt {
+  color: var(--przygaszony);
+}
+
+#wynik dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.blad-pola {
+  color: var(--akcent);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+}
+
+.krzywa {
+  fill: none;
+  stroke: var(--akcent);
+  stroke-width: 2.5;
+}
+
+.kreska {
+  stroke: var(--linia);
+  stroke-width: 1;
+}
+
+.linia-wzroku {
+  stroke: var(--przygaszony);
+  stroke-dasharray: 3 3;
+}
+
+.punkt {
+  fill: var(--akcent);
+}
+
+.napis {
+  font-size: 11px;
+  fill: var(--przygaszony);
+}
+
+.zalozenia {
+  font-size: 0.85rem;
+  color: var(--przygaszony);
+  border-top: 1px solid var(--linia);
+  padding-top: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+footer {
+  font-size: 0.85rem;
+  color: var(--przygaszony);
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  #wynik {
+    padding: 0.5rem;
+  }
+
+  #wynik dl {
+    grid-template-columns: 1fr;
+  }
+
+  #wynik dd {
+    margin: 0 0 0.5rem;
+  }
+}
