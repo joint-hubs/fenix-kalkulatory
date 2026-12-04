@@ -25,3 +25,12 @@ test('the main content ends with a link "Wróć na górę" to #top', () => {
   const links = tail.match(/<a [^>]*href="#top"[^>]*>Wróć na górę<\/a>/g) ?? [];
   assert.equal(links.length, 1, 'exactly one "Wróć na górę" link to #top');
 });
+
+test('the footer carries the line "© 2026 Jointhubs · Kalkulatory"', () => {
+  const footer = html.match(/<footer[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer, "the page has a <footer> element");
+  assert.ok(
+    footer.includes("© 2026 Jointhubs · Kalkulatory"),
+    'the footer contains the line "© 2026 Jointhubs · Kalkulatory"',
+  );
+});
